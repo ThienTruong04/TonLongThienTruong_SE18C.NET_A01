@@ -1,0 +1,67 @@
+@model TonLongThienTruong_SE18C.NET_A01.Models.Category
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<h2>Edit Category</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+  <form asp-action="Edit" method="post">
+   <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    
+    <input type="hidden" asp-for="CategoryID" />
+    
+   <div class="mb-3">
+     <label asp-for="CategoryName" class="form-label"></label>
+<input asp-for="CategoryName" class="form-control" required />
+  <span asp-validation-for="CategoryName" class="text-danger"></span>
+       </div>
+  
+        <div class="mb-3">
+        <label asp-for="CategoryDesciption" class="form-label"></label>
+   <textarea asp-for="CategoryDesciption" class="form-control" rows="3" required></textarea>
+ <span asp-validation-for="CategoryDesciption" class="text-danger"></span>
+    </div>
+    
+ <div class="mb-3">
+      <label asp-for="ParentCategoryID" class="form-label"></label>
+     <select asp-for="ParentCategoryID" class="form-select">
+         <option value="">-- No Parent --</option>
+  @if (ViewBag.ParentCategories != null)
+   {
+  @foreach (var category in ViewBag.ParentCategories)
+    {
+        @if (category.CategoryID != Model.CategoryID)
+ {
+    <option value="@category.CategoryID" selected="@(Model.ParentCategoryID == category.CategoryID)">@category.CategoryName</option>
+       }
+    }
+    }
+       </select>
+    <span asp-validation-for="ParentCategoryID" class="text-danger"></span>
+   </div>
+      
+    <div class="mb-3">
+   <label asp-for="IsActive" class="form-label"></label>
+      <select asp-for="IsActive" class="form-select">
+<option value="true">Active</option>
+     <option value="false">Inactive</option>
+   </select>
+       <span asp-validation-for="IsActive" class="text-danger"></span>
+  </div>
+  
+   <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Update</button>
+     <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+ </div>
+  </form>
+ </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

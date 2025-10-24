@@ -1,0 +1,81 @@
+﻿@model IEnumerable<TonLongThienTruong_SE18C.NET_A01.Models.NewsArticle>
+
+@{
+    ViewData["Title"] = "News Articles";
+}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="display-4">Latest News Articles</h1>
+        <p class="lead">Stay updated with the latest news from FU University</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <form method="get" asp-action="Index" class="row g-3">
+            <div class="col-md-5">
+                <input type="text" name="searchTerm" value="@ViewBag.SearchTerm" class="form-control"
+                    placeholder="Search by title, headline, or content..." />
+            </div>
+            <div class="col-md-4">
+                <select name="categoryId" class="form-select">
+                    <option value="">All Categories</option>
+                    @if (ViewBag.Categories != null) {
+                        @foreach (var category in ViewBag.Categories) {
+                            <option value="@category.CategoryID"
+                                selected="@(ViewBag.CategoryId == category.CategoryID)">@category.CategoryName
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model != null && Model.Any()) {
+    <div class="row">
+        @foreach (var article in Model) {
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@article.NewsTitle</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@article.Headline</h6>
+                        <p class="card-text">
+                            @if (!string.IsNullOrEmpty(article.NewsContent) && article.NewsContent.Length > 200) {
+                                @(article.NewsContent.Substring(0, 200) + "...")
+                            } else {
+                                @article.NewsContent
+                            }
+                        </p>
+                        <div class="mb-2">
+                            <span class="badge bg-primary">@article.Category?.CategoryName</span>
+                            @if (article.NewsTags != null) {
+                                @foreach (var newsTag in article.NewsTags) {
+                                    <span class="badge bg-secondary">@newsTag.Tag?.TagName</span>
+                                }
+                            }
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                @article.CreatedDate?.ToString("MMM dd, yyyy")
+                            </small>
+                            <a asp-action="Details" asp-route-id="@article.NewsArticleID"
+                                class="btn btn-sm btn-outline-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+} else {
+    <div class="alert alert-info">
+        <p class="mb-0">No news articles found.</p>
+    </div>
+}

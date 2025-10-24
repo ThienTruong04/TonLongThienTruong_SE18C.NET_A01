@@ -1,0 +1,72 @@
+@model TonLongThienTruong_SE18C.NET_A01.Models.NewsArticle
+
+@{
+    ViewData["Title"] = Model.NewsTitle;
+}
+
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+  <nav aria-label="breadcrumb">
+   <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a asp-action="Index">Home</a></li>
+ <li class="breadcrumb-item active" aria-current="page">@Model.NewsTitle</li>
+      </ol>
+   </nav>
+
+     <article class="card shadow-sm">
+     <div class="card-body p-4">
+    <h1 class="mb-3">@Model.NewsTitle</h1>
+   <h4 class="text-muted mb-4">@Model.Headline</h4>
+
+     <div class="mb-3">
+     <span class="badge bg-primary me-2">@Model.Category?.CategoryName</span>
+     @if (Model.NewsTags != null)
+           {
+      @foreach (var newsTag in Model.NewsTags)
+      {
+   <span class="badge bg-secondary me-2">@newsTag.Tag?.TagName</span>
+            }
+       }
+   </div>
+     
+          <div class="mb-4 text-muted small">
+ <i class="bi bi-calendar"></i> Published: @Model.CreatedDate?.ToString("MMMM dd, yyyy")
+ @if (!string.IsNullOrEmpty(Model.NewsSource))
+             {
+ <span class="ms-3"><i class="bi bi-link"></i> Source: @Model.NewsSource</span>
+    }
+       @if (Model.CreatedBy != null)
+     {
+    <span class="ms-3"><i class="bi bi-person"></i> By: @Model.CreatedBy.AccountName</span>
+    }
+     </div>
+       
+         <hr />
+        
+   <div class="news-content">
+        @if (!string.IsNullOrEmpty(Model.NewsContent))
+     {
+    @foreach (var paragraph in Model.NewsContent.Split(new[] { "\n\n", "\r\n\r\n" }, StringSplitOptions.RemoveEmptyEntries))
+    {
+          <p>@paragraph</p>
+     }
+  }
+     </div>
+    </div>
+        </article>
+      
+        <div class="mt-3">
+     <a asp-action="Index" class="btn btn-secondary">Back to News</a>
+ </div>
+    </div>
+</div>
+
+<style>
+    .news-content {
+     font-size: 1.1rem;
+        line-height: 1.8;
+    }
+    .news-content p {
+  margin-bottom: 1.5rem;
+ }
+</style>

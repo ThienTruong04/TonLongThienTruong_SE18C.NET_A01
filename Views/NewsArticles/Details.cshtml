@@ -1,0 +1,73 @@
+@model TonLongThienTruong_SE18C.NET_A01.Models.NewsArticle
+
+@{
+    ViewData["Title"] = "News Article Details";
+}
+
+<h2>News Article Details</h2>
+
+<div class="card mt-3">
+    <div class="card-body">
+ <h3 class="card-title">@Model.NewsTitle</h3>
+  <h5 class="card-subtitle mb-3 text-muted">@Model.Headline</h5>
+   
+  <dl class="row">
+       <dt class="col-sm-3">Article ID</dt>
+     <dd class="col-sm-9">@Model.NewsArticleID</dd>
+     
+       <dt class="col-sm-3">Category</dt>
+       <dd class="col-sm-9">@Model.Category?.CategoryName</dd>
+      
+       <dt class="col-sm-3">Tags</dt>
+   <dd class="col-sm-9">
+     @if (Model.NewsTags != null && Model.NewsTags.Any())
+            {
+      @foreach (var newsTag in Model.NewsTags)
+       {
+     <span class="badge bg-secondary me-1">@newsTag.Tag?.TagName</span>
+     }
+ }
+   else
+   {
+ <span class="text-muted">No tags</span>
+   }
+  </dd>
+         
+  <dt class="col-sm-3">Content</dt>
+        <dd class="col-sm-9">
+   <div class="border p-3 bg-light">
+       @Model.NewsContent
+   </div>
+        </dd>
+    
+     <dt class="col-sm-3">Source</dt>
+<dd class="col-sm-9">@Model.NewsSource</dd>
+            
+       <dt class="col-sm-3">Status</dt>
+ <dd class="col-sm-9">
+   @if (Model.NewsStatus == true)
+     {
+  <span class="badge bg-success">Active</span>
+            }
+  else
+  {
+    <span class="badge bg-secondary">Inactive</span>
+     }
+   </dd>
+   
+       <dt class="col-sm-3">Created Date</dt>
+<dd class="col-sm-9">@Model.CreatedDate?.ToString("MMMM dd, yyyy HH:mm")</dd>
+   
+ <dt class="col-sm-3">Created By</dt>
+      <dd class="col-sm-9">@Model.CreatedBy?.AccountName (@Model.CreatedBy?.AccountEmail)</dd>
+       
+   <dt class="col-sm-3">Modified Date</dt>
+   <dd class="col-sm-9">@Model.ModifiedDate?.ToString("MMMM dd, yyyy HH:mm")</dd>
+    </dl>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.NewsArticleID" class="btn btn-warning">Edit</a>
+ <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

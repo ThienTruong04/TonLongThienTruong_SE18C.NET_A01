@@ -1,0 +1,78 @@
+@model TonLongThienTruong_SE18C.NET_A01.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FU News Management System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+ <style>
+        body {
+       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+    display: flex;
+    align-items: center;
+   justify-content: center;
+        }
+        .login-card {
+        max-width: 450px;
+       width: 100%;
+      padding: 40px;
+     background: white;
+     border-radius: 15px;
+       box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+   <h2 class="text-center mb-4">FU News Management System</h2>
+<h4 class="text-center text-muted mb-4">Login</h4>
+        
+    <form asp-action="Login" method="post">
+     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    
+        <div class="mb-3">
+    <label asp-for="Email" class="form-label"></label>
+         <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+     <span asp-validation-for="Email" class="text-danger"></span>
+   </div>
+    
+    <div class="mb-3">
+          <label asp-for="Password" class="form-label"></label>
+     <input asp-for="Password" class="form-control" type="password" placeholder="Enter your password" />
+    <span asp-validation-for="Password" class="text-danger"></span>
+          </div>
+            
+     <div class="d-grid">
+   <button type="submit" class="btn btn-primary btn-lg">Login</button>
+    </div>
+   </form>
+        
+        <div class="mt-4">
+     <p class="text-center text-muted">
+         <a asp-controller="Home" asp-action="Index" class="text-decoration-none">View News Articles</a>
+            </p>
+   <hr />
+        <div class="small text-muted">
+      <p><strong>Demo Accounts:</strong></p>
+  <p class="mb-1">Admin: admin@@FUNewsManagementSystem.org / @@abc123@@</p>
+       <p class="mb-1">Staff: EmmaWilliam@@FUNewsManagement.org / @@1</p>
+         <p class="mb-0">Lecturer: IsabellaDavid@@FUNewsManagement.org / @@1</p>
+     </div>
+ </div>
+    </div>
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+  <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>
